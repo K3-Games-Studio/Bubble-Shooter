@@ -168,6 +168,22 @@
   </div>
 
   <!-- Entry point — Vite resolves all imports from here -->
+  <script>
+    // Tab never leaves the game (kids press it by accident and focus jumps to the itch page buttons).
+    // Inside form fields Tab still moves between inputs.
+    window.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) return;
+      e.preventDefault();
+    }, true);
+    // Any click or touch on the game takes the keyboard focus back.
+    window.addEventListener('pointerdown', () => {
+      const a = document.activeElement;
+      if (a && a !== document.body && !/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(a.tagName)) a.blur();
+      window.focus();
+    }, true);
+  </script>
   <script type="module" src="./js/main.js"></script>
 </body>
 </html>
